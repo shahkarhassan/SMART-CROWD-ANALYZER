@@ -1,115 +1,54 @@
-# SMART CROWD ANALYZER
-##MAJORITY OF DETAILS ARE IN ISSUES MADE.
+# Smart Crowd Analyzer
 
-Smart Crowd Analyzer is a product which can enhance your Managing experience. Field of area we implied our product is Shopping Mall. Our Product can: 
+Computer-vision prototypes for understanding movement and basic audience attributes in public-space video. The project began as a final-year engineering project focused on shopping-mall analytics.
 
-  - Count the people Entering and leaving a place. (People Counting)
-  - Detect Age , Gender , Emotion and Group of peoples. (Stock Management)
-  - Heatmap of platform (Occupancy Management)
-  - Statistical Report (Daily/Monthly/Yearly Report)
-  
-Brochure is Uploaded in files 
+[Portfolio case study](https://shahkarhassan.github.io/crowd.html)
 
-## Age and Gender detection:
-Datasets were taken from:
+## What is implemented
 
-Age and Gender Detection Dataset: https://www.kaggle.com/jangedoo/utkface-new?
+- **People counting:** select a region of interest, detect pedestrians with OpenCV HOG + SVM, suppress overlapping detections, and estimate entries/exits from movement across the frame midpoint.
+- **Group proximity:** a distance-based experiment for identifying nearby detections.
+- **Facial attributes:** notebooks for age/gender and emotion classification, plus a DeepFace experiment.
+- **Interface prototype:** a Tkinter navigation shell for people count, group count, demographics, and customer-satisfaction views.
 
-Data was Uploaded , Trained , preprocesed and then Evaluated. The accuracy we got was 60-70% for Age Detection . and 80% for Gender detection by this Model.
+## Code map
 
-The Code is under: Age_and_Gender_Prediction.ipynb
+| Area | File |
+| --- | --- |
+| Counting and group prototype | [`Updated peoplecounter/peoplecountermyy.py`](Updated%20peoplecounter/peoplecountermyy.py) |
+| Desktop interface | [`GUIcode.py`](GUIcode.py) |
+| Age and gender experiment | [`Age_and_Gender_Prediction.ipynb`](Age_and_Gender_Prediction.ipynb) |
+| Emotion experiment | [`Emotion_Detection.ipynb`](Emotion_Detection.ipynb) |
+| DeepFace experiment | [`deepface.ipynb`](deepface.ipynb) |
+| Face dataset capture | [`faceDataset.py`](faceDataset.py) |
 
-## Emotion detection:
-Dataset was taken from:
+## Run the counting prototype
 
-Emotion Detection Dataset: https://www.kaggle.com/shawon10/ckplus
+The code is a preserved research prototype and uses APIs from its original OpenCV environment.
 
-Data was Uploaded , Trained , preprocesed and then Evaluated. The accuracy we got was 100% training accuracy and 100% validation accuracy.
->Note: Whenever a model gives a 100% accuracy on test data, we need to check the training accuracy, if that is also 100%. It means the model is actually overfitting and the test set is having a very close distribution to the train set. So, it is showing great results. I think in these circumstances, it’s better to use cross-validation to get the correct intuition of how the model actually works
+```bash
+python -m venv .venv
+source .venv/bin/activate        # Windows: .venv\Scripts\activate
+pip install -r requirements-counting.txt
+python "Updated peoplecounter/peoplecountermyy.py" \
+  --video "Updated peoplecounter/Input/your-video.mp4" \
+  --roi\ creation\ mode manually
+```
 
-The Code is under: Emotion_Detection.ipynb
+The program asks you to select an ROI, displays an annotated feed, and writes an output video. Press `q` to stop.
 
-##Age , Gender and Emotion detection by Deepface
+## Method notes
 
-To improve it accuracy wise , what we adopted is DEEPFACE METHOD.
-## For Deep Face:
-### Dependencies 
-For Colab : Deepface.ipynb is uploaded.
+The public prototype uses HOG/SVM pedestrian boxes, non-max suppression, SIFT feature matching, and midpoint crossing logic. These heuristics are sensitive to occlusion, lighting, viewpoint, and long dwell times near the boundary. The interface demo in the portfolio uses synthetic events and is not presented as a live inference result.
 
-If you're working on a Local Machine, install the dependencies from your terminal with -
+## Responsible-use note
 
-pip install -r requirements.txt
-    - Run
-    -Download the Repository.
-    -Install the Dependencies in your system through your terminal/cmd using -
-    -pip install -r requirements.
-    -Open DeepFace.ipynb using any ipynb based console. (Eg- Colab, Jupyter Lab etc)
-### For Live Facial Recognition and Verification,
-   
- run the following command in your Terminal/cmd - python deep_face.py
+Facial-attribute models can be inaccurate and biased across demographic groups. They should not be used for consequential decisions or identity claims without rigorous validation, consent, and privacy safeguards.
 
-### Requirements:
--absl-py==0.9.0
--astunparse==1.6.3
--cachetools==4.1.0
--certifi==2020.4.5.1
--chardet==3.0.4
--click==7.1.2
--cv==1.0.0
--deepface==0.0.24
--filelock==3.0.12
--Flask==1.1.2
--gast==0.3.3
--gdown==3.11.0
--google-auth==1.16.1
--google-auth-oauthlib==0.4.1
--google-pasta==0.2.0
--grpcio==1.29.0
--h5py==2.10.0
--idna==2.9
--itsdangerous==1.1.0
--Jinja2==2.11.2
--Keras==2.3.1
--Keras-Applications==1.0.8
--Keras-Preprocessing==1.1.2
--Markdown==3.2.2
--MarkupSafe==1.1.1
--numpy==1.18.5
--oauthlib==3.1.0
--opencv-python==4.2.0.34
--opt-einsum==3.2.1
--pandas==1.0.4
--Pillow==7.1.2
--protobuf==3.12.2
--pyasn1==0.4.8
--pyasn1-modules==0.2.8
--PySocks==1.7.1
--python-dateutil==2.8.1
--pytz==2020.1
--PyYAML==5.3.1
--requests==2.23.0
--requests-oauthlib==1.3.0
--rsa==4.0
--scipy==1.4.1
--six==1.15.0
--tensorboard==2.2.2
--tensorboard-plugin-wit==1.6.0.post3
--tensorflow==2.2.0
--tensorflow-estimator==2.2.0
--termcolor==1.1.0
--tqdm==4.46.1
--urllib3==1.25.9
--Werkzeug==1.0.1
--wrapt==1.12.1
+## Status
 
+Academic prototype, preserved for reproducibility and portfolio review. A modern follow-up would use explicit multi-object tracking, annotated evaluation clips, and separate counting-error and latency metrics.
 
+## License
 
-### References:
-https://medium.com/@myac.abhijit/facial-data-based-deep-learning-emotion-age-and-gender-prediction-47f2cc1edda7
-
-License
-----
-
-MIT
-
-
+MIT. See [`LICENSE`](LICENSE).
